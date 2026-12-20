@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Rings — chase-view flight game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #79b7e8;
+    font-family: "Segoe UI", system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #hud { position: fixed; inset: 0; pointer-events: none; color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+  .panel { position: absolute; background: rgba(8,30,52,.72);
+    border: 1px solid rgba(255,255,255,.4); border-radius: 12px; padding: 10px 16px; }
+  #panel-left { top: 16px; left: 16px; }
+  #panel-right { top: 16px; right: 16px; text-align: right; }
+  #panel-help { bottom: 16px; left: 16px; font-size: 13px; }
+  .label { font-size: 11px; letter-spacing: .18em; opacity: .85; }
+  .value { font-size: 26px; font-weight: 800; line-height: 1.15; }
+  .unit { font-size: 13px; opacity: .85; }
+  #banner { position: absolute; top: 15%; width: 100%; text-align: center;
+    font-size: 46px; font-weight: 900; letter-spacing: .04em; }
+  #banner small { display: block; font-size: 17px; font-weight: 600; margin-top: 8px; }
+  #fuelbar { width: 150px; height: 9px; background: rgba(255,255,255,.25);
+    border-radius: 5px; overflow: hidden; margin-top: 4px; }
+  #fuelfill { height: 100%; width: 100%; background: linear-gradient(90deg,#ffb703,#8ac926); }
+  #warn { position: absolute; bottom: 22%; width: 100%; text-align: center;
+    font-size: 24px; font-weight: 800; color: #ffd166; }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="hud">
+  <div class="panel" id="panel-left">
+    <div class="label">ALTITUDE</div>
+    <div><span class="value" id="alt">0</span> <span class="unit">ft</span></div>
+    <div class="label">AIRSPEED</div>
+    <div><span class="value" id="spd">0</span> <span class="unit">kt</span></div>
+    <div class="label">FUEL</div>
+    <div id="fuelbar"><div id="fuelfill"></div></div>
+  </div>
+  <div class="panel" id="panel-right">
+    <div class="label">HEADING</div>
+    <div class="value" id="hdg">090°</div>
+    <div class="label">GOLDEN RINGS</div>
+    <div><span class="value" id="score">0</span> <span class="unit">/ 12</span></div>
+    <div class="label">TIME</div>
+    <div class="value" id="clock">0:00</div>
+  </div>
+  <div class="panel" id="panel-help">
+    A/D or ←/→ bank &nbsp;·&nbsp; ↑/↓ climb / dive &nbsp;·&nbsp; W/S throttle
+    &nbsp;·&nbsp; mouse steers &nbsp;·&nbsp; R restart
+  </div>
+  <div id="banner">SKYLINE RINGS
+    <small>Take off, thread all 12 golden rings, then land on the far runway. Press any key.</small>
+  </div>
+  <div id="warn"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
